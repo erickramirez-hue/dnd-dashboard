@@ -414,7 +414,7 @@ try:
         g.click('#btn-update'); g.click('.modal >> text=Usar la copia guardada en la biblioteca'); g.wait_for_selector('#toast-root >> text=más reciente', timeout=8000)
         ok('Actualizar sin cambios avisa de que ya es la última versión', 'más reciente' in g.inner_text('#toast-root'), g.inner_text('#toast-root'))
         g.click('#hero-mini'); g.wait_for_selector('.switch-item'); g.click('.switch-item:has-text("Pip Dedoligero")'); time.sleep(.3)
-        g.click('#btn-update'); g.click('.modal >> text=Usar la copia guardada en la biblioteca'); time.sleep(.6)
+        g.click('#btn-update'); g.click('.modal >> text=Usar la copia guardada en la biblioteca'); g.wait_for_selector('textarea[aria-label="Datos de Level20"]', timeout=8000)
         ok('en una ficha que no está en la biblioteca, se abre la actualización desde Level20', g.locator('textarea[aria-label="Datos de Level20"]').count() == 1)
         g.keyboard.press('Escape')
         # instalación limpia: Zyron nivel 9 por defecto

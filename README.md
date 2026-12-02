@@ -15,6 +15,8 @@ Inicio · Perfil · Estadísticas · Habilidades · Combate · Conjuros · Inven
 - Inventario con cantidades, equipado, armas con ataque/daño y monedas.
 - **Todo se puede editar desde el hub**: perfil, características, competencias, combate, conjuros, objetos, recursos, rasgos, subida de nivel y JSON completo.
 - **Crear / actualizar personaje con prompt** (Ajustes): la app genera un prompt para tu IA favorita y valida el JSON que te devuelva. No llama a ninguna IA ni guarda claves.
+- **App instalable (PWA)**: en Android (Chrome → ⋮ → *Instalar app*), iPhone (Safari → Compartir → *Añadir a pantalla de inicio*) o PC (icono de instalar en la barra de direcciones). Se abre a pantalla completa y **funciona sin conexión** (`sw.js` guarda la app, las fichas, las fuentes y Three.js). Con internet siempre carga la última versión publicada.
+- **Favorito «⚄ Sincronizar D&D» (un clic)**: en ⟳ Actualizar, arrastra el botón a tu barra de favoritos (en el móvil, copia su dirección y créalo a mano). Estando en Level20 con tu sesión iniciada, púlsalo: lee tus personajes, abre el panel y se los entrega directamente con `postMessage` (de pestaña a pestaña, sin servidores ni copiar/pegar). El panel solo acepta datos de la ventana que lo abrió y con origen `https://*.nivel20.com`. Si el navegador bloquea la ventana, el favorito muestra el texto para pegarlo como antes.
 - **Botón ⟳ Actualizar** (cabecera): sincroniza **todos tus personajes desde tu cuenta de Level20**, solo con tu sesión. La app no puede (ni debe) iniciar sesión por ti: copias el código que muestra el diálogo, lo pegas en la consola de Level20 (con tu sesión iniciada, desde un ordenador) y pegas el resultado en el panel. Añade los personajes nuevos y actualiza los existentes sin duplicar, conservando PG, usos e historial. El código (`js/extractor.js`) solo lee tu lista «Mis personajes» y la vista `.json` de cada ficha; no toca contraseñas ni envía nada a terceros. Los personajes de otros juegos se omiten. Hay también un atajo «Usar la copia guardada en la biblioteca».
 - **Personaje por defecto**: una instalación nueva abre con Zyron (nivel 9, `data/characters/zyron.json`); a quien ya tenía fichas guardadas se le añade una sola vez y se abre. Se cambia con `default` en `data/characters/index.json`.
 - **Selector de personajes** en la cabecera (toca el nombre) y **subir a cualquier nivel hasta el 20** (competencia, dados de golpe, PG y, en lanzadores completos, espacios de conjuro).
@@ -46,13 +48,16 @@ python3 -m http.server 8000   # y abre http://localhost:8000
 ## Estructura
 ```
 index.html            punto de entrada
+manifest.webmanifest  datos de la app instalable (nombre, colores, iconos)
+sw.js                 service worker: uso sin conexión
+icons/                iconos de la app (192, 512, maskable, iOS)
 css/style.css         tema oscuro/dorado
 data/character.json   ficha inicial (editable)
 data/characters/      biblioteca de Level20: index.json + una ficha por personaje
 js/dice.js            motor de dados (puro)
 js/rules.js           reglas 5e: modificadores, descansos, subida de nivel, validación
 js/store.js           persistencia local, exportar/importar, biblioteca (añadir/actualizar)
-js/extractor.js       código que el usuario ejecuta en la consola de Level20 con su sesión
+js/extractor.js       código que el usuario ejecuta en Level20 con su sesión (consola o favorito de un clic)
 js/level20sync.js     importa el paquete: valida, convierte y añade/actualiza
 js/nivel20.js         conversor puro de la vista JSON de una ficha de Level20 al formato del panel
 js/generator.js       prompts de creación/actualización + extracción de JSON

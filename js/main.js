@@ -4,7 +4,7 @@ import { VIEWS, go, clearFlash } from './views.js';
 import { attachFox } from './model3d.js';
 import { fmtMod } from './dice.js';
 import { normalizeCharacter } from './rules.js';
-import { EXTRACTOR_CODE } from './extractor.js';
+import { EXTRACTOR_CODE, SYNC_MSG, isLevel20Origin, bookmarkletHref } from './extractor.js';
 import { parseLevel20Text, applyLevel20 } from './level20sync.js';
 
 const NAV = [
@@ -65,6 +65,9 @@ function level20Import() {
   const code = h('textarea', { class: 'json code', rows: 6, readonly: true, spellcheck: false, 'aria-label': 'Código para la consola de Level20', style: 'display:none' }); code.value = EXTRACTOR_CODE;
   const pasteBtn = btnS('Pegar del portapapeles', async () => { try { ta.value = await navigator.clipboard.readText(); } catch { toast('Tu navegador no permite leer el portapapeles: pega con Ctrl+V', 'warn'); } });
   const results = h('div', { class: 'sync-results', role: 'status' });
+  const bmHref = bookmarkletHref(location.origin + location.pathname);
+  const bmLink = h('a', { href: bmHref, class: 'btn btn-gold bookmarklet', title: 'Arrastra este botón a tu barra de favoritos', onclick: (e) => { e.preventDefault(); toast('Arrástralo a la barra de favoritos y púlsalo estando en Level20', 'warn'); } }, '⚄ Sincronizar D&D');
+  const bmCopy = btnS('Copiar dirección del favorito', async () => { try { await navigator.clipboard.writeText(bmHref); toast('Dirección copiada: pégala como URL de un favorito nuevo', 'good'); } catch { toast('No se pudo copiar', 'warn'); } });
   let dlg;
   const run = () => {
     const parsed = parseLevel20Text(ta.value);
@@ -75,7 +78,13 @@ function level20Import() {
   };
   dlg = modal({ title: 'Actualizar desde Level20', wide: true, submitText: 'Actualizar mis personajes', cancelText: 'Cerrar',
     body: h('div', { class: 'sync' },
-      h('p', null, 'El panel no puede entrar a tu cuenta por sí solo (y no debe: nunca pide contraseñas). Lo haces tú, con tu sesión, en tres pasos:'),
+      h('p', null, 'El panel no puede entrar a tu cuenta por sí solo (y no debe: nunca pide contraseñas). Lo haces tú, con tu sesión.'),
+      h('h3', null, 'En un clic (recomendado)'),
+      h('ol', { class: 'plain' },
+        h('li', null, 'Una sola vez: arrastra este botón a tu barra de favoritos. ', bmLink, h('br'), h('small', { class: 'dim' }, 'En el móvil: guarda cualquier página como favorito, edítalo, cambia su nombre a «Sincronizar D&D» y pega como dirección la que copia este botón: '), bmCopy),
+        h('li', null, 'Abre ', h('a', { href: 'https://nivel20.com/characters', target: '_blank', rel: 'noopener noreferrer' }, 'Level20 · Mis personajes'), ' con tu sesión iniciada y pulsa el favorito (en Chrome para Android: escribe «Sincronizar D&D» en la barra de direcciones y tócalo).'),
+        h('li', null, 'Se abre el panel y tus personajes se actualizan solos. Nada pasa por servidores: los datos van de la pestaña de Level20 a la del panel.')),
+      h('h3', null, 'Manual (consola)'),
       h('ol', { class: 'plain' },
         h('li', null, 'Abre ', h('a', { href: 'https://nivel20.com/characters', target: '_blank', rel: 'noopener noreferrer' }, 'Level20 · Mis personajes'), ' e inicia sesión (desde un ordenador).'),
         h('li', null, 'Abre la consola del navegador (F12 → Consola; si te lo pide, escribe «allow pasting»), pega este código y pulsa Enter. Solo lee TUS fichas y te muestra un cuadro para copiarlas.'),
@@ -200,6 +209,42 @@ async function boot() {
   window.addEventListener('hashchange', () => { readHash(); enter(); render(); window.scrollTo(0, 0); });
   window.addEventListener('error', (e) => toast('Error: ' + e.message, 'warn'));
   readHash(); enter(); render();
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { /* sin SW: no se necesita */ }
+  listenForLevel20();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(() => { /* sin modo sin conexión: la app sigue funcionando */ });
+  }
+}
+
+/** Favorito «Sincronizar D&D»: la pestaña de Level20 abre el panel con ?sync=… y le envía el paquete por postMessage.
+    Solo se aceptan mensajes de la ventana que abrió el panel y con origen https://*.nivel20.com. */
+function listenForLevel20() {
+  const params = new URLSearchParams(location.search);
+  if (!params.has('sync')) return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  const opener = window.opener;
+  if (!opener) { toast('Abre el panel desde el favorito «Sincronizar D&D» estando en Level20', 'warn'); return; }
+  let handled = false;
+  window.addEventListener('message', (e) => {
+    if (handled || e.source !== opener || !isLevel20Origin(e.origin) || !e.data || e.data.type !== SYNC_MSG.bundle) return;
+    handled = true;
+    const reply = (msg) => { try { e.source.postMessage({ type: SYNC_MSG.done, ...msg }, e.origin); } catch { /* pestaña cerrada */ } };
+    try {
+      const parsed = parseLevel20Text(JSON.stringify(e.data.bundle));
+      const rows = applyLevel20(store, parsed, false);
+      store.setMeta('lastLevel20Sync', new Date().toISOString());
+      libraryCache = null; rerender();
+      const ok = rows.filter((r) => r.status !== 'omitido').length;
+      toast(`Level20: ${ok} personaje(s) sincronizados${rows.length > ok ? `, ${rows.length - ok} omitido(s)` : ''}`, ok ? 'good' : 'warn');
+      modal({ title: 'Sincronizado desde Level20', cancelText: 'Cerrar',
+        body: h('div', { class: 'sync-results' }, h('ul', { class: 'plain' }, rows.map((r) => h('li', null, h('b', null, r.name), ` — ${r.status} (${r.detail})`))),
+          h('p', { class: 'dim' }, 'Tus PG, usos de recursos e historial se conservaron.')) });
+      reply({ count: ok });
+    } catch (err) {
+      toast(err.message, 'warn');
+      reply({ error: err.message });
+    }
+  });
+  try { opener.postMessage({ type: SYNC_MSG.ready }, '*'); } catch { /* sin acceso a la ventana de origen */ }
+  toast('Recibiendo personajes de Level20…');
 }
 boot();

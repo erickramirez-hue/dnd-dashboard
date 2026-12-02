@@ -216,3 +216,5 @@ button.sk-toggle:focus-visible, button.ab-toggle:focus-visible, .spell > summary
 
 .sync .row-btns { margin: .5rem 0; display: flex; gap: .5rem; flex-wrap: wrap; } .sync textarea.code { font-size: .7rem; }
 .sync-results { margin: .5rem 0; } .sync-results li { margin: .2rem 0; }
+.sync h3 { margin: .8rem 0 .3rem; } .sync li { margin: .35rem 0; }
+.bookmarklet { display: inline-block; cursor: grab; text-decoration: none; margin: .25rem 0; } .bookmarklet:active { cursor: grabbing; }
