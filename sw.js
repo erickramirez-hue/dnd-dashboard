@@ -1,7 +1,7 @@
 /* Service worker: permite instalar el panel como app y usarlo sin conexión.
    - Archivos propios: primero la red (siempre la última versión si hay internet), si no, la copia guardada.
    - Fuentes de Google, Three.js y retratos: primero la copia guardada (no cambian). */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `panel-shell-${VERSION}`;
 const RUNTIME = `panel-runtime-${VERSION}`;
 const PRECACHE = [

@@ -50,7 +50,7 @@ function build(THREE) {
   let W = 680, H = 480;
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(W, H);
+  renderer.setSize(W, H, false);   // false: el CSS manda el tamaño (100 % del contenedor), así no fuerza el ancho en móvil
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   stage.append(renderer.domElement);
@@ -216,7 +216,7 @@ function build(THREE) {
   const resize = (h) => {
     if (h) H = h;
     const w = stage.clientWidth; if (!w) return;
-    W = w; renderer.setSize(W, H); camera.aspect = W / H; camera.updateProjectionMatrix();
+    W = w; renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
   };
   new ResizeObserver(() => resize()).observe(stage);
   return { stage, resize, run() { if (!running) { running = true; requestAnimationFrame(frame); } } };
@@ -224,6 +224,9 @@ function build(THREE) {
 
 /** Coloca el visor 3D dentro de `slot` (el mismo canvas se reutiliza entre pantallas). */
 export async function attachFox(slot, { height = 460 } = {}) {
+  // En pantallas estrechas el visor no debe ser mucho más alto que ancho: proporción ~1:1,1 con un mínimo cómodo.
+  const narrow = Math.min(window.innerWidth, document.documentElement.clientWidth || window.innerWidth);
+  if (narrow < 700) height = Math.min(height, Math.max(280, Math.round(narrow * 1.05)));
   slot.style.minHeight = height + 'px';
   if (inst && slot.isConnected) { // ya cargado: se mueve al instante, sin parpadeo
     slot.append(inst.stage); inst.stage.style.height = height + 'px'; inst.resize(height); inst.run(); return true;
