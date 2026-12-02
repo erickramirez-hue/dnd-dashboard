@@ -1,0 +1,31 @@
+{
+  "title": "Biblioteca de Level20",
+  "note": "Copias guardadas de tus fichas de Level20 (cuenta del usuario). Los textos largos están resumidos. El panel no se conecta a Level20.",
+  "extractedAt": "2026-12-02",
+  "characters": [
+    {
+      "name": "Zyron",
+      "file": "characters/zyron.json"
+    },
+    {
+      "name": "Zyron, gamble master",
+      "file": "characters/zyron-gamble-master.json"
+    },
+    {
+      "name": "Bob",
+      "file": "characters/bob.json"
+    },
+    {
+      "name": "Eryn",
+      "file": "characters/eryn.json"
+    },
+    {
+      "name": "Zyron prueba",
+      "file": "character.json"
+    }
+  ],
+  "default": "characters/zyron.json",
+  "autoAdd": [
+    "characters/zyron-gamble-master.json"
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "origin": "Level20 (Nivel20) — D&D 5.2 (2024)",
+    "extractedAt": "2026-12-01",
+    "note": "Datos copiados de la ficha visible. Lo que la ficha no muestra figura en 'pending' y no se ha inventado."
+  },
+  "profile": {
+    "name": "Zyron prueba",
+    "portrait": null,
+    "edition": "D&D 5.2 (2024)",
+    "species": "Vulpera",
+    "class": "Hechicero",
+    "subclass": null,
+    "level": 1,
+    "background": "Iniciado en el fuego mágico",
+    "backgroundText": "Tienes el don del fuego mágico: una forma de magia inusual que canaliza el poder puro de la Urdimbre. No obstante, manejar el fuego mágico supone un gran sacrificio para el cuerpo. Has entrenado tanto mental como físicamente para utilizar de forma eficiente este poder sagrado.",
+    "alignment": "Caótico maligno",
+    "xp": null,
+    "campaign": "Wow - DnD - Temp 2 de Rol y Magias",
+    "appearance": null,
+    "personality": null,
+    "backstory": null
+  },
+  "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 9,
+    "int": 12,
+    "wis": 14,
+    "cha": 17
+  },
+  "proficiencyBonus": 2,
+  "saveProficiencies": [
+    "con",
+    "cha"
+  ],
+  "skills": [
+    {
+      "id": "acrobatics",
+      "name": "Acrobacias",
+      "ability": "dex",
+      "prof": 0
+    },
+    {
+      "id": "athletics",
+      "name": "Atletismo",
+      "ability": "str",
+      "prof": 0
+    },
+    {
+      "id": "arcana",
+      "name": "Conocimiento arcano",
+      "ability": "int",
+      "prof": 1
+    },
+    {
+      "id": "deception",
+      "name": "Engaño",
+      "ability": "cha",
+      "prof": 0
+    },
+    {
+      "id": "history",
+      "name": "Historia",
+      "ability": "int",
+      "prof": 0
+    },
+    {
+      "id": "performance",
+      "name": "Interpretación",
+      "ability": "cha",
+      "prof": 0
+    },
+    {
+      "id": "intimidation",
+      "name": "Intimidación",
+      "ability": "cha",
+      "prof": 0
+    },
+    {
+      "id": "investigation",
+      "name": "Investigación",
+      "ability": "int",
+      "prof": 0
+    },
+    {
+      "id": "sleight",
+      "name": "Juego de Manos",
+      "ability": "dex",
+      "prof": 0
+    },
+    {
+      "id": "medicine",
+      "name": "Medicina",
+      "ability": "wis",
+      "prof": 0
+    },
+    {
+      "id": "nature",
+      "name": "Naturaleza",
+      "ability": "int",
+      "prof": 0
+    },
+    {
+      "id": "perception",
+      "name": "Percepción",
+      "ability": "wis",
+      "prof": 1
+    },
+    {
+      "id": "insight",
+      "name": "Perspicacia",
+      "ability": "wis",
+      "prof": 0
+    },
+    {
+      "id": "persuasion",
+      "name": "Persuasión",
+      "ability": "cha",
+      "prof": 1
+    },
+    {
+      "id": "religion",
+      "name": "Religión",
+      "ability": "int",
+      "prof": 0
+    },
+    {
+      "id": "stealth",
+      "name": "Sigilo",
+      "ability": "dex",
+      "prof": 0
+    },
+    {
+      "id": "survival",
+      "name": "Supervivencia",
+      "ability": "wis",
+      "prof": 0
+    },
+    {
+      "id": "animal",
+      "name": "Trato con Animales",
+      "ability": "wis",
+      "prof": 0
+    }
+  ],
+  "combat": {
+    "hpMax": 5,
+    "hitDie": 6,
+    "hitDiceTotal": 1,
+    "ac": 11,
+    "initiativeBonus": 0,
+    "speed": 9,
+    "speedUnit": "m",
+    "proficiencies": [
+      "Armas sencillas"
+    ],
+    "attacks": []
+  },
+  "spellcasting": {
+    "ability": "cha",
+    "dc": 13,
+    "attackBonus": 5,
+    "preparedLimit": 2,
+    "cantripsLimit": 4,
+    "slots": {
+      "1": 2
+    },
+    "spells": [
+      {
+        "name": "Llama sagrada",
+        "level": 0,
+        "school": "Evocación",
+        "castingTime": "1 acción",
+        "range": null,
+        "components": "V, S",
+        "duration": "Instantáneo",
+        "description": "Un fulgor de llamas desciende sobre una criatura que puedas ver dentro del alcance. El objetivo deberá superar una TS DES o sufrirá 1d8 de daño radiante. No podrá beneficiarse de la cobertura media o tres cuartos en esta tirada. El daño aumenta 1d8 en los niveles 5, 11 y 17.",
+        "source": "Dote: Chispa del fuego mágico",
+        "category": "feat",
+        "status": "known",
+        "damage": {
+          "dice": "1d8",
+          "type": "radiante",
+          "save": "dex",
+          "cantripScaling": true
+        }
+      }
+    ]
+  },
+  "features": [
+    {
+      "name": "Tamaño",
+      "source": "Vulpera",
+      "desc": "Eres pequeño."
+    },
+    {
+      "name": "Resistencia al fuego",
+      "source": "Vulpera",
+      "desc": "Tienes Resistencia al daño de fuego."
+    },
+    {
+      "name": "Olfato para los problemas",
+      "source": "Vulpera",
+      "desc": "La primera vez que recibes daño después de tirar Iniciativa, reduces ese daño en una cantidad igual a tu nivel, hasta un mínimo de 0."
+    },
+    {
+      "name": "Agilidad Vulpera",
+      "source": "Vulpera",
+      "desc": "Puedes moverte por el espacio de cualquier criatura que sea una categoría de tamaño mayor que tú, pero no puedes terminar tu movimiento en ese espacio."
+    },
+    {
+      "name": "Visión en la oscuridad",
+      "source": "Vulpera",
+      "desc": "Tienes visión en la oscuridad con un alcance de 18 metros."
+    },
+    {
+      "name": "Renombre",
+      "source": "Vulpera",
+      "desc": "Tu puntuación de renombre con el Reino de Orgrimmar comienza en 3 (Amistoso)."
+    },
+    {
+      "name": "Hechicería innata",
+      "source": "Hechicero 1",
+      "desc": "Como acción adicional durante 1 minuto: la CD de tus conjuros aumenta en 1 y tienes ventaja en las tiradas de ataque de los conjuros de hechicero. Dos veces por descanso largo."
+    },
+    {
+      "name": "Chispa del fuego mágico",
+      "source": "Dote",
+      "desc": "1 vez por turno, al recibir daño de un efecto mágico o conjuro, reduces el daño en 1d4. Además, aprendes el truco Llama sagrada y puedes lanzarlo como acción adicional un número de veces igual a tu bonificador de competencia."
+    }
+  ],
+  "resources": [
+    {
+      "id": "innate-sorcery",
+      "name": "Hechicería innata",
+      "max": 2,
+      "recharge": "long",
+      "desc": "Dos veces por descanso largo."
+    },
+    {
+      "id": "spark-flame",
+      "name": "Llama sagrada como acción adicional (Chispa del fuego mágico)",
+      "max": 2,
+      "recharge": "manual",
+      "desc": "Usos = bonificador de competencia. La ficha no indica cuándo se recargan: restáuralo a mano."
+    }
+  ],
+  "inventory": [
+    {
+      "id": "i1",
+      "name": "Maza",
+      "qty": 1,
+      "type": "weapon",
+      "equipped": false,
+      "weight": null,
+      "desc": ""
+    },
+    {
+      "id": "i2",
+      "name": "Herramientas de herrero",
+      "qty": 1,
+      "type": "tool",
+      "equipped": false,
+      "weight": null,
+      "desc": ""
+    },
+    {
+      "id": "i3",
+      "name": "Ariete portátil",
+      "qty": 1,
+      "type": "gear",
+      "equipped": false,
+      "weight": null,
+      "desc": ""
+    },
+    {
+      "id": "i4",
+      "name": "Esposas",
+      "qty": 1,
+      "type": "gear",
+      "equipped": false,
+      "weight": null,
+      "desc": ""
+    },
+    {
+      "id": "i5",
+      "name": "Ropas de calidad",
+      "qty": 1,
+      "type": "gear",
+      "equipped": false,
+      "weight": null,
+      "desc": ""
+    }
+  ],
+  "currency": {
+    "gp": 4,
+    "sp": 0,
+    "cp": 0,
+    "pp": 0,
+    "ep": 0
+  },
+  "otherPossessionsText": "maza, herramientas de herrero, ariete portátil, esposas, ropas de calidad y 4 po",
+  "pending": [
+    "Retrato (la ficha no tiene imagen de personaje)",
+    "Puntos de experiencia",
+    "Subclase (se elige más adelante)",
+    "Descripción física, personalidad e historia",
+    "Rango de la Llama sagrada",
+    "Trucos conocidos (la ficha indica 4, solo aparece 1 por la dote)",
+    "Conjuros preparados (la ficha indica 2, ninguno listado)",
+    "Estadísticas de la maza (daño/ataque no aparecen: no hay armas en la sección Ataques)",
+    "Peso y descripción de los objetos",
+    "Cuándo se recargan los usos de Llama sagrada de la dote"
+  ]
+}
